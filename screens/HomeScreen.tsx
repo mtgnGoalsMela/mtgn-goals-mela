@@ -12,8 +12,15 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onProfileClick }) => {
     <div className="pb-20">
       {/* Header Section */}
       <div className="bg-white sticky top-0 z-40 shadow-sm">
+        {/* Flashing Title Bar */}
+        <div className="bg-primary text-white text-center py-2">
+            <h1 className="text-sm font-bold uppercase tracking-wider animate-flash">
+              M.T.G.N GOALS MELA One-Stop
+            </h1>
+        </div>
+
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-3 py-2 bg-white">
+        <div className="flex items-center justify-between px-3 py-2 bg-white border-b border-gray-100">
           <div className="flex items-center space-x-2">
             <button onClick={onProfileClick} className="w-9 h-9 bg-gray-600 rounded-full flex items-center justify-center text-white">
               <User size={20} />
@@ -35,7 +42,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onProfileClick }) => {
         </div>
 
         {/* Search Bar */}
-        <div className="px-3 pb-3">
+        <div className="px-3 py-3">
           <div className="relative flex items-center">
             <input
               type="text"
@@ -110,19 +117,28 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onProfileClick }) => {
          </div>
        </div>
 
-        {/* More products loaded dynamically feeling */}
-        <div className="px-2 mt-4 mb-4">
-             <h3 className="font-bold text-gray-800 text-lg mb-2 pl-2">Category In Focus</h3>
-             <div className="grid grid-cols-3 gap-2">
-                 {[1,2,3].map(i => (
-                     <div key={i} className="bg-white rounded-lg p-2 flex flex-col items-center shadow-sm">
-                         <div className="bg-pink-100 rounded-full w-20 h-20 mb-2 overflow-hidden">
-                            <img src={`https://picsum.photos/100/100?random=${200+i}`} className="w-full h-full object-cover" />
+        {/* Category In Focus - Slide Show */}
+        <div className="mt-4 mb-4">
+             <h3 className="font-bold text-gray-800 text-lg mb-2 pl-4">Category In Focus</h3>
+             <div className="flex overflow-x-auto no-scrollbar space-x-3 px-4 pb-4">
+                 {[1, 2, 3, 4, 5].map(i => (
+                     <div key={i} className="flex-shrink-0 w-32 bg-white rounded-xl p-3 flex flex-col items-center shadow-sm border border-gray-100">
+                         {/* Circle Image */}
+                         <div className="w-20 h-20 rounded-full overflow-hidden mb-2 shadow-inner">
+                            <img 
+                                src={`https://picsum.photos/200/200?random=${600+i}`} 
+                                className="w-full h-full object-cover" 
+                                alt={`Category ${i}`}
+                            />
                          </div>
-                         <div className="bg-[#B91C46] text-white text-xs font-bold px-2 py-0.5 rounded-full mb-1">
+                         
+                         {/* Price Pill */}
+                         <div className="bg-[#B91C46] text-white text-xs font-bold px-4 py-1 rounded-full mb-2 shadow-sm">
                              From ₹{99 * i}
                          </div>
-                         <span className="text-[10px] text-gray-600">Category {i}</span>
+                         
+                         {/* Category Name */}
+                         <span className="text-sm text-gray-600 font-medium">Category {i}</span>
                      </div>
                  ))}
              </div>
